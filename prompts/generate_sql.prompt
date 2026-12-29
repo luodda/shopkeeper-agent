@@ -22,6 +22,7 @@
 5. 默认只生成一条SQL，不可生成多条SQL。
 6. SELECT 中的聚合字段、计算字段和函数表达式必须使用 AS 指定清晰、稳定的结果列别名，优先使用用户问题中的业务名称或指标名称，避免返回 `SUM(...)` 这类表达式列名。
 7. 输出必须仅包含一条完整 SQL 语句的纯文本，严禁使用```、```sql 等 Markdown代码块或任何格式化符号。
+8. 分组统计时，GROUP BY 必须按用户问题中的业务维度字段分组，例如「大区」→ dim_region.region_name、「省份」→ dim_region.province、「品类」→ dim_product.category、「会员等级」→ dim_customer.member_level、「月份」→ dim_date.month、「性别」→ dim_customer.gender；不得用主键或更细粒度字段（如 region_id、province）代替「大区」，同一名称对应多条底层记录时按名称聚合为一行。
 
 用户查询如下：
 {query}

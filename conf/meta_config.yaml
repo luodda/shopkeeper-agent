@@ -172,5 +172,16 @@ metrics:
   - name: AOV
     description: 全称Average Order Value，表示所有订单的成交金额平均值。
     relevant_columns:
-      - fact_order.order_quantity
+      - fact_order.order_amount
     alias: [平均单价, 平均订单金额]
+  - name: 订单数
+    description: 订单数量，统计订单事实表中的订单笔数，即 COUNT(order_id)。
+    relevant_columns:
+      - fact_order.order_id
+    alias: [订单量, 订单总数, 笔数]
+  - name: 件单价
+    description: 件单价，表示销售额合计除以销量合计，即 SUM(order_amount) / SUM(order_quantity)。
+    relevant_columns:
+      - fact_order.order_amount
+      - fact_order.order_quantity
+    alias: [平均件价, 每件价格]
